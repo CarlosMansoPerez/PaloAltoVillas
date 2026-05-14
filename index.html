@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Acordeón de Artistas Premium</title>
+    <style>
+
+        /* 2. CONTENEDOR PRINCIPAL */
+        .accordion-container {
+            display: flex;
+            width: 100%;
+            height: 700px;
+            gap: 0;
+            background-color: #ffffff;
+        }
+
+        /* 3. CADA CAJA (CARD) */
+        .card {
+            position: relative;
+            flex: 1; /* Todas miden igual al inicio */
+            height: 100%;
+            cursor: pointer;
+            overflow: hidden;
+            transition: flex 0.8s cubic-bezier(0.25, 1, 0.3, 1);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+
+        /* 4. ESTADO ACTIVO (EXPANDIDO) */
+        .card.active {
+            flex: 5; /* Ocupa mucho más espacio */
+            cursor: default;
+        }
+
+        /* 5. CAPA BLANQUECINA (OVERLAY) */
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(255, 255, 255, 0.8); /* Efecto de la imagen */
+            transition: opacity 0.6s ease;
+            z-index: 1;
+        }
+
+        .card.active .overlay {
+            opacity: 0; /* Desaparece cuando está abierta */
+        }
+
+        /* 6. TEXTO VERTICAL / HORIZONTAL */
+.title {
+    position: relative;
+    z-index: 2;
+    color: #767B60;
+    font-size: clamp(1.2rem, 3vw, 2.5rem); /* Ajustado para que no rompa el diseño */
+    font-weight: 300;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    
+    /* Transición de opacidad rápida para ocultar el "giro" */
+    transition: opacity 0.3s ease, color 0.6s ease, letter-spacing 0.8s ease;
+    opacity: 0.6; /* Un poco transparente cuando no está activo */
+
+    /* Modo vertical por defecto */
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    font-family: "MiFuente" !important;
+    font-weight: 600;
+}
+
+.card.active .title {
+    /* Al estar activo, hacemos un pequeño truco: */
+    writing-mode: horizontal-tb;
+    transform: rotate(0deg);
+    color: #fff;
+    opacity: 1;
+    letter-spacing: 20px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,1);
+    
+    /* Añadimos un pequeño delay a la aparición para que el acordeón 
+       ya se haya abierto un poco antes de mostrar el texto horizontal */
+    transition: opacity 0.5s ease 0.3s, color 0.6s ease, letter-spacing 0.8s ease;
+}
+
+        /* RESPONSIVE: En móviles se vuelve acordeón vertical */
+        @media (max-width: 768px) {
+            .accordion-container {
+                flex-direction: column;
+            }
+            .title {
+                writing-mode: horizontal-tb;
+                transform: rotate(0deg);
+                letter-spacing: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <nav class="navbar">
+            <div class="">
+                <img class="logo" src="./img/PAV-LogoWhite-nomargin.svg" alt="">
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Project</a></li>
+                <li><a href="#">Villas</a></li>
+                <li><a href="#">Palo Alto</a></li>
+                <li><a href="#">Amenities</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="text-wrapper">
+                    <h1 class="font-primary">WELCOME TO NATURALLY,<br>MODERN LIVING</h1>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="./img/palo alto views.png" alt="Palo Alto Villas Exterior">
+            </div>
+        </div>
+    </header>
+
+    <!-- INTRODUCTION -->
+
+    <section style="
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: flex-end;
+    background-color: #ffffff;
+    padding-left: 100px;
+    font-family: 'MiFuente', serif; 
+    gap: 180px;
+    padding-top: 200px;
+    padding-bottom: 350px;
+">
+    
+    <div style="flex: 1; min-width: 300px;">
+        <div style="border-left: 1px solid #767B60; padding-left: 30px; margin-bottom: 60px;">
+            <p style="
+                color: #c0c0c0; 
+                letter-spacing: 2px; 
+                font-size: 1.2rem; 
+                margin: 0;
+                font-weight: 300;
+            ">
+                A New Concept of Luxury Living
+            </p>
+            <h2 style="
+                color: #767B60; 
+                font-size: clamp(2.5rem, 5vw, 4rem); 
+                margin: 10px 0 0 0;
+                font-weight: 400;
+            ">
+                Palo Alto Villas
+            </h2>
+        </div>
+
+        <div style="max-width: 600px; margin-left: auto;">
+            <p style="
+                color: #666; 
+                line-height: 1.8; 
+                font-size: 1rem; 
+                text-align: right;
+                font-family: 'MiFuente', sans-serif; /* Fuente sans para legibilidad */
+                font-weight: 300;
+                padding-top: 110px;
+                letter-spacing: 0.5px;
+                word-spacing: 3px;
+            ">
+                Welcome to a new way of living, one which offers both seclusion and a vibrant community, 
+                and where services, security, and quality of life is a priority. An exclusive gated 
+                residential resort of state-of-the-art villas nestled in the hills of Palo Alto, 
+                a stone's throw from the centre of Marbella, offering an extraordinary lifestyle 
+                with 5* amenities and services for hassle-free luxury living. A concept framed in 
+                a unique environment, surrounded by breathtaking nature in a remarkable and peaceful 
+                setting with spectacular views over the valley and the Mediterranean Sea.
+            </p>
+        </div>
+    </div>
+
+    <div style="flex: 1; min-width: 700px;">
+        <img src="./img/views.png" alt="Palo Alto Views" style="
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.05); /* Sombra suave */
+        ">
+    </div>
+
+</section>
+
+
+
+    <!-- ACORDEON -->
+     <h2 class="font-primary" style="
+     padding-left: 100px;
+     color: #767B60;
+     font-size: 3rem;
+     padding-bottom: 20px;
+     "
+     >Villa Types</h2>
+    <div class="accordion-container">
+        <div class="card active" style="background-image: url('./img/klimt\ furnished.png');">
+            <div class="overlay"></div>
+            <h2 class="title">KLIMT</h2>
+        </div>
+
+        <div class="card" style="background-image: url('./img/monet\ furnished.png');">
+            <div class="overlay"></div>
+            <h2 class="title">MONET</h2>
+        </div>
+
+        <div class="card" style="background-image: url('./img/Pollok\ furnished.png');">
+            <div class="overlay"></div>
+            <h2 class="title">POLLOK</h2>
+        </div>
+
+        <div class="card" style="background-image: url('./img/van\ gogh\ furnished.png');">
+            <div class="overlay"></div>
+            <h2 class="title">VAN GOGH</h2>
+        </div>
+    </div>
+
+    <script>
+const cards = document.querySelectorAll('.card');
+
+cards.forEach(card => {
+    // Función para activar la tarjeta
+    const activateCard = () => {
+        document.querySelector('.card.active').classList.remove('active');
+        card.classList.add('active');
+    };
+
+    // En escritorio sigue funcionando al pasar el ratón
+    card.addEventListener('mouseenter', () => {
+        if (window.innerWidth > 768) activateCard();
+    });
+
+    // En móviles (y escritorio) funciona al hacer click
+    card.addEventListener('click', activateCard);
+});
+    </script>
+</body>
+</html>
